@@ -1,0 +1,38 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}{{ course.title }} - DevCursos{% endblock %}
+
+{% block content %}
+<div class="course-detail-container">
+    <a href="/" class="btn-back">⬅ Voltar para o início</a>
+    
+    <div class="course-header-detail">
+        <span class="category">{{ course.category }}</span>
+        <h1>{{ course.title }}</h1>
+        <p class="lead">{{ course.description }}</p>
+    </div>
+
+    <div class="course-grid-content">
+        <div class="course-main-info">
+            <h2>O que você vai aprender:</h2>
+            <p>Este curso prático foi desenhado para te levar do absoluto zero até o nível profissional. Com projetos reais, suporte a dúvidas e material de apoio completo.</p>
+            
+           <div class="course-image-large">
+    <img src="{{ url_for('static', filename='images/curso' ~ course.id ~ '/banner.png') }}" alt="{{ course.title }}" style="width: 100%; height: 350px; object-fit: cover; border-radius: 8px;">
+</div>
+        </div>
+
+        <div class="course-sidebar">
+            <div class="sidebar-card">
+                <h3>Detalhes do Curso</h3>
+                <ul>
+                    <li>⏱ <strong>Duração:</strong> {{ course.duration }}</li>
+                    <li>📚 <strong>Aulas:</strong> Acesso vitalício</li>
+                    <li>📜 <strong>Certificado:</strong> Incluso</li>
+                </ul>
+                <a href="#" class="btn btn-enroll">Matricular-se Agora</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
